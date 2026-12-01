@@ -58,12 +58,8 @@ export default function MapView({ hotspots, startPoint, endPoint, routeResult, p
   return (
     <MapContainer center={DEFAULT_CENTER} zoom={11} className="leaflet-container">
       <TileLayer
-        attribution='&copy; OpenStreetMap contributors, tiles &copy; CARTO'
-        url={
-          theme === "light"
-            ? "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        }
+      attribution='&copy; OpenStreetMap contributors &copy; CARTO'
+      url={`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${import.meta.env.VITE_CARTO_API_KEY}`}
       />
       <ClickCatcher onMapClick={onMapClick} />
       <FlyToHandler target={flyTarget} />
